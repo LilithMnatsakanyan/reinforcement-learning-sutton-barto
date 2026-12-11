@@ -1,0 +1,9 @@
+# Python 3.11. Notebooks, src/ modules and the tic-tac-toe web app.
+numpy
+matplotlib
+seaborn
+tqdm
+ipython
+notebook
+flask
+flask-cors
