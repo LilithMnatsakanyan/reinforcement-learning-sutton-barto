@@ -303,7 +303,7 @@ def TDC(state, weights, LLS_solution, step_size_w, step_size_v):
     TD_error = reward + discount * np.dot(features[next_state, :], weights) - np.dot(features[state, :], weights)
 
     # Update weights according to the sampling equation on page 280
-    weights += step_size_w * importance_sampling_ratio * (TD_error * features[state, :] - discount * features[next_state, :] * np.dot(features[next_state, :], LLS_solution))
+    weights += step_size_w * importance_sampling_ratio * (TD_error * features[state, :] - discount * features[next_state, :] * np.dot(features[state, :], LLS_solution))
 
     # Update LLS solution according to the Least Mean Square (LMS) rule (equation on page 279, under the Equation (11.28))
     LLS_solution += step_size_v * importance_sampling_ratio * (TD_error - np.dot(features[state, :], LLS_solution)) * features[state, :]
