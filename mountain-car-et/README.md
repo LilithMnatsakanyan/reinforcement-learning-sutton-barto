@@ -1,4 +1,4 @@
-# **Reinforcement Learning: Mountain Car with Eligibility Traces**
+# Reinforcement Learning: Mountain Car with Eligibility Traces
 
 This project implements **Sarsa(λ)** with **Tile Coding** to solve the continuous-state **Mountain Car** control problem.  
 It reproduces the experiments from **Chapter 12 — Eligibility Traces** of *Reinforcement Learning: An Introduction* by *Richard S. Sutton & Andrew G. Barto*.
@@ -11,26 +11,7 @@ This implementation compares different eligibility trace mechanisms:
 
 ---
 
-## **📂 Project Structure**
-```
-mountain-car-et/
-├── book_images/ # Reference figures from Sutton & Barto (Chapter 12)
-│ ├── Figure_12_10.PNG # Sarsa(λ) performance with varying λ
-│ └── Figure_12_11.PNG # Comparison of trace update types
-├── generated_images/ # Plots produced from simulation
-│ ├── figure_12_10.png
-│ └── figure_12_11.png
-├── notebooks/
-│ └── mountain_car.ipynb # Experiment notebook
-├── src/
-│ ├── init.py
-│ ├── mountain_car.py # Environment + Sarsa(λ) implementation
-│ └── tile_coding.py # Tile coding implementation
-└── README.md # Project documentation
-```
----
-
-## ✅ Key Features
+## Key Features
 - Implements **Sarsa(λ)** with linear function approximation (Tile Coding).
 - Supports multiple eligibility trace types: **Accumulating, Dutch, Replacing**.
 - Reproduces **Figures 12.10 and 12.11** from the book.
@@ -38,7 +19,7 @@ mountain-car-et/
 
 ---
 
-## 🎮 Environment: Mountain Car
+## Environment: Mountain Car
 
 The environment follows the standard dynamics defined in Sutton & Barto:
 
@@ -54,7 +35,7 @@ The agent must build momentum by driving back and forth to reach the goal at pos
 
 ---
 
-## 📘 Algorithm — Sarsa(λ)
+## Algorithm — Sarsa(λ)
 
 Sarsa(λ) combines the forward view of the $\lambda$-return with the backward view of eligibility traces.
 
@@ -71,7 +52,7 @@ Where:
 
 ---
 
-## 🧩 Eligibility Trace Types
+## Eligibility Trace Types
 
 This project implements four variations of trace updates ($e_t$) found in `src/mountain_car.py`:
 
@@ -98,7 +79,7 @@ $$
 
 ---
 
-## 📊 Results
+## Results
 
 | Book Figure | Generated Plot | Description |
 |---|---|---|
@@ -107,27 +88,27 @@ $$
 
 ---
 
-## 📖 Book Reference Visualizations
+## Book Reference Visualizations
 
-### **Figure 12.10 — Sarsa(λ) Performance (Book)**
+### Figure 12.10 — Sarsa(λ) Performance (Book)
 <img src="book_images/Figure_12_10.PNG" width="600"/>
 
-### **Figure 12.11 — Comparison of Trace Types (Book)**
+### Figure 12.11 — Comparison of Trace Types (Book)
 <img src="book_images/Figure_12_11.PNG" width="600"/>
 
 ---
 
-## 🖼️ Generated Visualizations
+## Generated Visualizations
 
-### **Figure 12.10 — Sarsa(λ) Performance (Reproduced)**
+### Figure 12.10 — Sarsa(λ) Performance (Reproduced)
 <img src="generated_images/figure_12_10.png" width="600"/>
 
-### **Figure 12.11 — Comparison of Trace Types (Reproduced)**
+### Figure 12.11 — Comparison of Trace Types (Reproduced)
 <img src="generated_images/figure_12_11.png" width="600"/>
 
 ---
 
-## 🔍 Key Observations
+## Key Observations
 
 - **$\lambda$ Sensitivity (Fig 12.10):** Intermediate values of $\lambda$ (e.g., $\lambda \approx 0.9$) typically result in faster learning than Monte Carlo ($\lambda=1$) or one-step TD ($\lambda=0$).
 - **Trace Types (Fig 12.11):**
@@ -137,6 +118,6 @@ $$
 
 ---
 
-## 🏁 Conclusion
+## Conclusion
 
 This project demonstrates the efficiency of **Eligibility Traces** in continuous control problems. By reproducing the experiments from **Chapter 12**, we confirm that **Sarsa($\lambda$)** with tile coding significantly accelerates learning compared to $n$-step methods, and that the choice of trace update mechanism (Replacing vs. Accumulating) has a major impact on stability and speed.

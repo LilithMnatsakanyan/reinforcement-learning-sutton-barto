@@ -1,37 +1,19 @@
-# **Reinforcement Learning: Windy Gridworld**
+# Reinforcement Learning: Windy Gridworld
 
 This project implements the **SARSA (State-Action-Reward-State-Action)** algorithm to solve the **Windy Gridworld** problem, as presented in **Chapter 6: Temporal-Difference Learning**, specifically **Example 6.5**, from the book **Reinforcement Learning: An Introduction** by **Richard S. Sutton & Andrew G. Barto**.
 
+---
+
+## Key Features
+- Implements **SARSA** for learning action-value estimates  
+- Uses **ε-greedy** strategy for action selection  
+- Handles **wind** dynamics in a gridworld environment  
+- Tracks number of steps per episode until reaching goal  
+- Reproduces Sutton’s **Example 6.5** setting with adjustable parameters
 
 ---
 
-## **📂 Project Structure**
-```
-windy-gridworld/
-├── src/                            # Core implementation
-│   └── windy_grid_world.py         # Windy Gridworld logic and SARSA learning
-├── notebooks/                      # Jupyter Notebook for running experiments
-│   └── windy_grid_world.ipynb
-├── book_images/                    # Reference images from the book
-│   ├── Example_6_5_graph.PNG
-│   └── Example_6_5_inset.PNG
-├── generated_images/               # Plots generated from experiments
-│   └── example_6_5.png
-└── README.md                       # Project documentation
-```
-
----
-
-## 📌 Key Features
-✅ Implements **SARSA** for learning action-value estimates  
-✅ Uses **ε-greedy** strategy for action selection  
-✅ Handles **wind** dynamics in a gridworld environment  
-✅ Tracks number of steps per episode until reaching goal  
-✅ Reproduces Sutton’s **Example 6.5** setting with adjustable parameters
-
----
-
-## ⚙️ **Environment Overview**
+## Environment Overview
 
 - A **7×10 grid world** with wind affecting vertical movement:
     - The **wind strength** varies per column and pushes the agent **upward**.
@@ -46,9 +28,9 @@ windy-gridworld/
 
 ---
 
-## 🧠 **Learning Algorithm**
+## Learning Algorithm
 
-### 🔷 SARSA (On-policy TD Control)
+### SARSA (On-policy TD Control)
 - Updates **action-value estimates** based on actual policy followed.
 - Learns **Q(s, a)** values while following an ε-greedy policy.
 - **Update Rule (Equation 6.7)**:
@@ -62,22 +44,22 @@ windy-gridworld/
 
 ---
 
-## 📊 Results and Visualizations
+## Results and Visualizations
 
-### 1️⃣ **Figures from Sutton's Book**
+### 1. **Figures from Sutton's Book**
 Visual illustrations of the Windy Gridworld setup and results:
 
-📈 **Reference Visuals:**
+ **Reference Visuals:**
 
 <img src="book_images/Example_6_5_graph.PNG" alt="Example 6.5 Graph" width="400"/>
 <img src="book_images/Example_6_5_inset.PNG" alt="Example 6.5 Inset" width="400"/>
 
 ---
 
-### 2️⃣ **Generated Results**
+### 2. **Generated Results**
 Simulated outcomes based on the current implementation:
 
-📈 **Simulation Output:**
+ **Simulation Output:**
 
 <img src="generated_images/example_6_5.png" alt="SARSA Episode Steps" width="400"/>
 
@@ -85,7 +67,7 @@ This shows the **number of time steps per episode** as the agent learns to reach
 
 ---
 
-## 🔍 **Key Observations**
+## Key Observations
 
 - The agent learns to reach the goal more efficiently as episodes progress.
 - Wind dynamics introduce additional complexity, requiring the agent to learn compensatory actions.
@@ -93,7 +75,7 @@ This shows the **number of time steps per episode** as the agent learns to reach
 
 ---
 
-## 📢 Conclusion
+## Conclusion
 
 This project demonstrates:
 

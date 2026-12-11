@@ -1,38 +1,20 @@
-# **Reinforcement Learning: Infinite Variance**
+# Reinforcement Learning: Infinite Variance
 
 This project explores the phenomenon of **infinite variance** in **Monte Carlo off-policy evaluation** using **importance sampling**, based on **Chapter 5: Monte Carlo Methods** from *Reinforcement Learning: An Introduction* by **Richard S. Sutton & Andrew G. Barto**.
 
+---
+
+## Key Features
+
+- Simulates **off-policy evaluation** via **importance sampling**  
+- Uses a custom environment with **rare target trajectories**  
+- Defines clear **target** and **behavior** policies  
+- Reveals how **importance ratios explode** in long episodes  
+- Includes visual comparisons with **book figures** and **simulation output**
 
 ---
 
-## 📂 Project Structure
-```
-infinite-variance/
-│── src/                            # Core simulation code
-│   ├── infinite_variance.py
-│── notebooks/                      # Jupyter Notebook for experiments
-│   ├── infinite_variance.ipynb
-│── book_images/                    # Figures from Sutton & Barto
-│   ├── Figure_5_4_1.PNG
-│   ├── Figure_5_4_2.PNG
-│── generated_images/              # Generated result plots
-│   ├── figure_5_4.png
-│── README.md                      # Project documentation
-```
-
----
-
-## 📌 Key Features
-
-✅ Simulates **off-policy evaluation** via **importance sampling**  
-✅ Uses a custom environment with **rare target trajectories**  
-✅ Defines clear **target** and **behavior** policies  
-✅ Reveals how **importance ratios explode** in long episodes  
-✅ Includes visual comparisons with **book figures** and **simulation output**
-
----
-
-## ⚙️ Environment Description
+## Environment Description
 
 This environment demonstrates how importance sampling can lead to extreme variance when the behavior and target policies diverge significantly.
 
@@ -47,27 +29,27 @@ This structure means the probability of an episode strictly following the target
 
 ---
 
-## 📊 Results and Visualizations
+## Results and Visualizations
 
-### 1️⃣ **Figures from Sutton's Book**
+### 1. **Figures from Sutton's Book**
 These reference figures illustrate the instability in off-policy Monte Carlo evaluation.
 
-📈 **Book Visuals:**
+ **Book Visuals:**
 
 ![Figure_5_4_1.PNG](book_images/Figure_5_4_1.PNG)
 
 ![Figure_5_4_2.PNG](book_images/Figure_5_4_2.PNG)
 ---
 
-### 2️⃣ **Generated Simulation Output**
+### 2. **Generated Simulation Output**
 The simulation output replicates the conditions discussed in the book, showing highly unstable value estimates due to exploding variance.
 
-📈 **Generated Plot:**
+ **Generated Plot:**
 
 ![figure_5_4.png](generated_images/figure_5_4.png)
 ---
 
-## 🔍 Interpretation of Results
+## Interpretation of Results
 
 This example clearly shows how importance sampling estimators can be **unbiased but unstable**. In particular:
 
@@ -79,7 +61,7 @@ These outcomes support Sutton & Barto’s discussion that ordinary importance sa
 
 ---
 
-## 📢 Conclusion
+## Conclusion
 
 This project illustrates a core challenge in **off-policy learning**:
 

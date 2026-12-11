@@ -1,35 +1,10 @@
-# **Reinforcement Learning: Mountain Car**
+# Reinforcement Learning: Mountain Car
 
 This project implements **Semi-gradient n-step Sarsa** with **Tile Coding** to solve the continuous-state **Mountain Car** control problem.  
 It reproduces the experiments from **Chapter 10 — Function Approximation** of *Reinforcement Learning: An Introduction* by **Richard S. Sutton & Andrew G. Barto**.
 ---
 
-## **📂 Project Structure**
-```
-mountain-car/
-├── book_images/ # Reference plots from the Sutton & Barto book
-│ ├── Figure_10_1.PNG
-│ ├── Figure_10_1_upper_left.PNG
-│ ├── Figure_10-2.PNG
-│ ├── Figure_10_3.PNG
-│ └── Figure_10_4.PNG
-├── generated_images/ # Plots produced from simulation
-│ ├── figure_10_1.png
-│ ├── figure_10_2.png
-│ ├── figure_10_3.png
-│ └── figure_10_4.png
-├── notebooks/
-│ └── mountain_car.ipynb # Experiment notebook
-├── src/
-│ ├── mountain_car.py # Environment + Semi-gradient n-step Sarsa logic
-│ └── tile_coding.py # Tile coding implementation
-└── README.md # Project documentation
-```
-
-
----
-
-## ✅ Key Features
+## Key Features
 - Implements **Semi-gradient n-step Sarsa** for continuous control
 - Uses **Tile Coding** for function approximation of \( Q(s, a) \)
 - Reproduces the qualitative behavior of **Figures 10.1–10.4** from the book
@@ -38,7 +13,7 @@ mountain-car/
 
 ---
 
-## 🎮 Environment Overview
+## Environment Overview
 
 The agent must drive an underpowered car up a steep hill. Because the engine is too weak to climb directly, the agent must first **move away from the goal** to build momentum.
 
@@ -53,7 +28,7 @@ The environment dynamics follow the standard Mountain Car equations and include 
 
 ---
 
-## 🧩 Function Approximation with Tile Coding
+## Function Approximation with Tile Coding
 
 Because the state space is continuous, the action-value function \( Q(s,a) \) cannot be represented using a table.
 
@@ -70,7 +45,7 @@ Multiple overlapping tilings provide **generalization** while maintaining **loca
 
 ---
 
-## 🔄 Semi-gradient n-step Sarsa
+## Semi-gradient n-step Sarsa
 
 The update rule is:
 
@@ -87,7 +62,7 @@ Where:
 
 ---
 
-## 📊 Results
+## Results
 
 | Book Figure | Reproduced Plot   | Interpretation |
 |---|-------------------|---|
@@ -100,7 +75,7 @@ These results match the **qualitative trends** described in Sutton & Barto.
 
 ---
 
-## 🖼️ Generated Visualizations
+## Generated Visualizations
 
 ### Figure 10_1 — Cost-to-Go after Training
 <img src="generated_images/figure_10_1.png" alt="Cost-to-Go Surface" width="600"/>
@@ -116,7 +91,7 @@ These results match the **qualitative trends** described in Sutton & Barto.
 
 ---
 
-## 🔍 Key Observations
+## Key Observations
 - Tile coding enables **effective generalization** across a continuous state space.
 - Larger `n` (multi-step backup) results in **smoother** learning but may slow early progress.
 - The learned **cost-to-go surface** demonstrates how the agent gains momentum by first driving away from the goal.
@@ -124,7 +99,7 @@ These results match the **qualitative trends** described in Sutton & Barto.
 
 ---
 
-## 🏁 Conclusion
+## Conclusion
 
 This implementation demonstrates how **function approximation** and **multi-step bootstrapping** interact in continuous control environments.  
 It reproduces the canonical Mountain Car experiment from **Chapter 10** of Sutton & Barto and serves as a strong baseline for exploring:

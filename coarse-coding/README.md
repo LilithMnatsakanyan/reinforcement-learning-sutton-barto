@@ -1,36 +1,19 @@
-# **Reinforcement Learning: Square Wave with Coarse Coding**
+# Reinforcement Learning: Square Wave with Coarse Coding
 
 This project demonstrates the effect of **feature width (receptive field size)** in coarse coding for function approximation.  
 The experiment learns a one-dimensional square-wave function using a linear approximator, based on **Chapter 9: On-Policy Prediction with Approximation**, specifically **Figure 9.8**, from *Reinforcement Learning: An Introduction* by **Richard S. Sutton** and **Andrew G. Barto**.
 
 ---
 
-## 📂 **Project Structure**
-```
-square-wave/
-├── src/
-│ ├── classes.py # Helper classes for feature representation and learning logic
-│ └── square_wave.py # Core implementation of the square-wave learning experiment
-├── notebooks/
-│ └── square_wave.ipynb # Interactive notebook for visualization and experimentation
-├── book_images/
-│ └── Figure_9_8.PNG # Reference figure from Sutton & Barto (2018)
-├── generated_images/
-│ └── figure_9_8.png # Replicated figure produced by the experiment
-└── README.md # Project documentation
-```
+## Key Features
+- Implements **linear function approximation** using **coarse coding** (overlapping receptive fields).  
+- Compares learning performance for **three feature widths**: narrow, medium, and broad.  
+- Visualizes how the learned value function approximates a **discontinuous square-wave** target.  
+- Reproduces **Sutton’s Figure 9.8**, showing the trade-off between generalization and accuracy.
 
 ---
 
-## 📌 **Key Features**
-✅ Implements **linear function approximation** using **coarse coding** (overlapping receptive fields).  
-✅ Compares learning performance for **three feature widths**: narrow, medium, and broad.  
-✅ Visualizes how the learned value function approximates a **discontinuous square-wave** target.  
-✅ Reproduces **Sutton’s Figure 9.8**, showing the trade-off between generalization and accuracy.
-
----
-
-## ⚙️ **Experiment Overview**
+## Experiment Overview
 The goal is to learn a simple **1D square-wave function** using a linear function approximator with coarse coding.  
 The square-wave function provides training targets sampled along the domain.
 
@@ -50,25 +33,25 @@ where *U* is the target square-wave value.
 
 ---
 
-## 📊 **Results and Visualizations**
+## Results and Visualizations
 
-### 1️⃣ **Figure from Sutton’s Book**
+### 1. **Figure from Sutton’s Book**
 Illustrates how different feature widths affect the learned square-wave approximation.
 
-📈 **Reference Figure:**  
+ **Reference Figure:**  
 <img src="./book_images/Figure_9_8.PNG" alt="Sutton Fig 9.8" width="400"/>
 
 ---
 
-### 2️⃣ **Generated Simulation Results**
+### 2. **Generated Simulation Results**
 Replicates the textbook experiment, showing the learned value function for each width after training.
 
-📈 **Generated Figure:**  
+ **Generated Figure:**  
 <img src="./generated_images/figure_9_8.png" alt="Generated Fig 9.8" width="400"/>
 
 ---
 
-## 🔍 **Interpretation of Results**
+## Interpretation of Results
 
 - **Narrow Features:**  
   Learning is slow and generalizes poorly. The function is learned only at sampled points, leaving rough gaps elsewhere.
@@ -81,7 +64,7 @@ Replicates the textbook experiment, showing the learned value function for each 
 
 ---
 
-## 📢 **Conclusion**
+## Conclusion
 This experiment highlights a key principle of **function approximation**:  
 the **degree of generalization**, controlled by feature width, is a critical hyperparameter.
 

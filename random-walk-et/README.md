@@ -1,4 +1,4 @@
-# **Reinforcement Learning: Random Walk with Eligibility Traces**
+# Reinforcement Learning: Random Walk with Eligibility Traces
 
 This project implements three core eligibility-trace methods from **Chapter 12 — Eligibility Traces** in *Reinforcement Learning: An Introduction* by *Richard S. Sutton & Andrew G. Barto*:
 
@@ -10,29 +10,7 @@ Each method is evaluated on the **Random Walk** example, reproducing the behavio
 
 ---
 
-## **📂 Project Structure**
-
-```
-random-walk-et/
-├── book_images/ # Reference figures from Sutton & Barto (Chapter 12)
-│ ├── Figure_12_3.PNG # Off-line λ-return example
-│ ├── Figure_12_6.PNG # TD(λ) forward vs backward view
-│ └── Figure_12_8.PNG # True online TD(λ) comparison
-├── generated_images/ # Plots produced from simulation
-│ ├── figure_12_3.png
-│ ├── figure_12_6.png
-│ └── figure_12_8.png
-├── notebooks/
-│ └── random_walk.ipynb # Experiment notebook
-├── src/
-│ └── random_walk.py # Core implementation of λ-return, TD(λ), True Online TD(λ)
-└── README.md # Project documentation
-```
-
-
----
-
-## **🌱 Environment: Random Walk**
+## Environment: Random Walk
 
 The environment is the standard **5-state Random Walk** from Sutton & Barto:
 
@@ -47,7 +25,7 @@ The true value function forms a straight line between the two terminal states.
 
 ---
 
-## **📘 Algorithm 1 — Off-line λ-Return**
+## Algorithm 1 — Off-line λ-Return
 
 Off-line λ-return uses the forward-view return:
 
@@ -69,14 +47,13 @@ $$
 w \leftarrow w + \alpha \sum_t \bigl( G_t^{(\lambda)} - V(S_t) \bigr)\, x(S_t)
 $$
 
-
-### **Purpose**
+### Purpose
 - Provides the *forward view* definition of eligibility traces
 - Serves as a reference for TD(λ) and True Online TD(λ)
 
 ---
 
-## **📘 Algorithm 2 — TD(λ)**
+## Algorithm 2 — TD(λ)
 
 TD(λ) uses **backward-view eligibility traces**, defined by:
 
@@ -98,7 +75,7 @@ $$
 w_{t+1} = w_t + \alpha \delta_t e_t
 $$
 
-### **Forward–Backward Equivalence**
+### Forward–Backward Equivalence
 Your implementation reproduces **Figure 12.6**, showing:
 
 - Forward-view λ-return targets
@@ -107,7 +84,7 @@ Your implementation reproduces **Figure 12.6**, showing:
 
 ---
 
-## **📘 Algorithm 3 — True Online TD(λ)**
+## Algorithm 3 — True Online TD(λ)
 
 True Online TD(λ) corrects TD(λ) so that **forward and backward views match exactly at every time step**, not just in expectation.
 
@@ -125,14 +102,14 @@ $$
 w_{t+1} = w_t + \alpha \bigl( \delta_t + V(S_t) - V(S_{t-1}) \bigr) e_t - \alpha \bigl( V(S_t) - V(S_{t-1}) \bigr) x(S_t)
 $$
 
-### **Purpose**
+### Purpose
 - Stable and efficient for online learning
 - Exactly matches the forward-view target at all times
 - Reproduces the behavior in Figure 12.8
 
 ---
 
-## **📊 Results**
+## Results
 
 | Book Figure | Generated Plot | Description |
 |-------------|----------------|-------------|
@@ -142,33 +119,33 @@ $$
 
 ---
 
-## **📖 Book Reference Visualizations**
+## Book Reference Visualizations
 
-### **Figure 12_3 — Off-line λ-Return (Book)**
+### Figure 12_3 — Off-line λ-Return (Book)
 <img src="book_images/Figure_12_3.PNG" width="600"/>
 
-### **Figure 12_6 — TD(λ) Forward–Backward Equivalence (Book)**
+### Figure 12_6 — TD(λ) Forward–Backward Equivalence (Book)
 <img src="book_images/Figure_12_6.PNG" width="600"/>
 
-### **Figure 12_8 — True Online TD(λ) (Book)**
+### Figure 12_8 — True Online TD(λ) (Book)
 <img src="book_images/Figure_12_8.PNG" width="600"/>
 
 ---
 
-## **🖼️ Generated Visualizations**
+## Generated Visualizations
 
-### **Figure 12_3 — Off-line λ-Return (Reproduced)**
+### Figure 12_3 — Off-line λ-Return (Reproduced)
 <img src="generated_images/figure_12_3.png" width="600"/>
 
-### **Figure 12_6 — TD(λ) (Reproduced)**
+### Figure 12_6 — TD(λ) (Reproduced)
 <img src="generated_images/figure_12_6.png" width="600"/>
 
-### **Figure 12_8 — True Online TD(λ) (Reproduced)**
+### Figure 12_8 — True Online TD(λ) (Reproduced)
 <img src="generated_images/figure_12_8.png" width="600"/>
 
 ---
 
-## **🔍 Key Observations**
+## Key Observations
 - Off-line λ-return provides exact forward-view targets
 - TD(λ) approximates these targets using backward-view traces
 - True Online TD(λ) matches the forward view *exactly* at each step
@@ -177,7 +154,7 @@ $$
 
 ---
 
-## **🏁 Conclusion**
+## Conclusion
 
 This project reproduces the core eligibility-trace algorithms from **Chapter 12** of Sutton & Barto using the Random Walk environment.  
 It demonstrates the relationships among **λ-return**, **TD(λ)**, and **True Online TD(λ)**, and reproduces the characteristic results shown in Figures **12.3, 12.6, and 12.8**.

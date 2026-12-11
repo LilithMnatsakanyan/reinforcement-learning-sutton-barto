@@ -1,49 +1,23 @@
-# **Reinforcement Learning: Random Walk with Function Approximation**
+# Reinforcement Learning: Random Walk with Function Approximation
 
 This project implements and compares various **function approximation (FA)** methods for solving the **1000-state Random Walk** problem.  
 The experiments are based on **Chapter 9: On-Policy Prediction with Approximation** from the book *Reinforcement Learning: An Introduction* by **Richard S. Sutton** and **Andrew G. Barto**.
 
-
 ---
 
-## 📂 **Project Structure**
-```
-function-approximation/
-├── src/
-│ └── random_walk.py # Core logic for environment dynamics and function approximation methods
-├── notebooks/ # Jupyter Notebooks for experiments and analysis
-│ ├── bootstrapping.ipynb
-│ ├── polynomials_vs_fourier.ipynb
-│ ├── state_aggregation.ipynb
-│ └── tile_coding.ipynb
-├── book_images/ # Reference figures from Sutton & Barto (Chapter 9)
-│ ├── Figure_9_1.PNG
-│ ├── Figure_9_2.PNG
-│ ├── Figure_9_5.PNG
-│ └── Figure_9_10.PNG
-├── generated_images/ # Plots generated from simulations
-│ ├── figure_9_1.png
-│ ├── figure_9_2.png
-│ ├── figure_9_5.png
-│ └── figure_9_10.png
-└── README.md # Project documentation
-```
-
----
-
-## 📌 **Key Features**
-✅ Implements the **1000-state continuous Random Walk** environment.  
-✅ Compares multiple **function approximation methods**:
+## Key Features
+- Implements the **1000-state continuous Random Walk** environment.  
+- Compares multiple **function approximation methods**:
 - State Aggregation (Gradient MC & Semi-gradient TD)
 - Polynomial Basis
 - Fourier Basis
 - Tile Coding  
-  ✅ Evaluates performance using **Root Mean Squared Error (RMSE)** against true state values.  
-  ✅ Reproduces **key figures from Chapter 9** of Sutton & Barto, demonstrating each method’s properties.
+  - Evaluates performance using **Root Mean Squared Error (RMSE)** against true state values.  
+  - Reproduces **key figures from Chapter 9** of Sutton & Barto, demonstrating each method’s properties.
 
 ---
 
-## ⚙️ **Environment Overview**
+## Environment Overview
 - **Environment:** Continuous 1D random walk with **1000 states** (numbered 1–1000).
 - **Terminal States:** 0 (left) and 1001 (right).
 - **Start State:** Always begins at **State 500**.
@@ -55,22 +29,22 @@ function-approximation/
 
 ---
 
-## 🧠 **Learning Algorithms & Function Approximators**
+## Learning Algorithms & Function Approximators
 This project uses **Gradient Monte Carlo (MC)** and **Semi-gradient TD(0)** to learn an approximate value function **v̂(s, w)**.
 
-### 🔷 **Gradient Monte Carlo (MC)**
+### Gradient Monte Carlo (MC)
 Updates weights after each episode completes.  
 Equation:  
 **w ← w + α × (G − v̂(S, w)) × ∇v̂(S, w)**
 
-### 🔴 **Semi-gradient TD(0)**
+### Semi-gradient TD(0)
 Updates weights at each step using bootstrapping.  
 Equation:  
 **w ← w + α × (R + γv̂(S′, w) − v̂(S, w)) × ∇v̂(S, w)**
 
 ---
 
-### ⚙️ **Function Approximation Methods**
+### Function Approximation Methods
 Four methods are used to represent the feature vector **x(s)**:
 
 - **State Aggregation:**  
@@ -90,12 +64,12 @@ Four methods are used to represent the feature vector **x(s)**:
 
 ---
 
-## 📊 **Results and Visualizations**
+## Results and Visualizations
 
-### 1️⃣ **Figures from Sutton’s Book**
+### 1. **Figures from Sutton’s Book**
 These serve as theoretical baselines for comparison.
 
-📈 **Reference Figures:**  
+ **Reference Figures:**  
 <img src="./book_images/Figure_9_1.PNG" alt="Sutton Fig 9.1" width="400"/>  
 <img src="./book_images/Figure_9_2.PNG" alt="Sutton Fig 9.2" width="400"/>  
 <img src="./book_images/Figure_9_5.PNG" alt="Sutton Fig 9.5" width="400"/>  
@@ -103,10 +77,10 @@ These serve as theoretical baselines for comparison.
 
 ---
 
-### 2️⃣ **Generated Simulation Results**
+### 2. **Generated Simulation Results**
 Replications of Sutton’s experiments using implemented methods.
 
-📈 **Generated Figures:**  
+ **Generated Figures:**  
 <img src="./generated_images/figure_9_1.png" alt="State Aggregation Results" width="400"/>  
 <img src="./generated_images/figure_9_2.png" alt="Bootstrapping Results" width="400"/>  
 <img src="./generated_images/figure_9_5.png" alt="Polynomial vs Fourier Basis" width="400"/>  
@@ -114,7 +88,7 @@ Replications of Sutton’s experiments using implemented methods.
 
 ---
 
-## 🔍 **Interpretation of Results**
+## Interpretation of Results
 - **State Aggregation (Fig. 9.1):**  
   Gradient MC converges to a stepwise approximation of the true value.  
   Lowest error in the middle of groups, highest at boundaries.
@@ -134,7 +108,7 @@ Replications of Sutton’s experiments using implemented methods.
 
 ---
 
-## 📢 **Conclusion**
+## Conclusion
 This project demonstrates the **strengths and trade-offs** of different function approximation techniques in continuous state spaces.
 
 - **State Aggregation:** Simple but limited representational capacity.

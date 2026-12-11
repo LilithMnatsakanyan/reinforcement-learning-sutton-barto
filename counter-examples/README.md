@@ -1,4 +1,4 @@
-# **Reinforcement Learning: Counter-Examples**
+# Reinforcement Learning: Counter-Examples
 
 This project implements **Baird’s Counterexample** from **Chapter 11 — Off-policy Methods with Function Approximation** in *Reinforcement Learning: An Introduction* by *Richard S. Sutton & Andrew G. Barto*.  
 It demonstrates how **off-policy TD(0)** diverges when used with **linear function approximation**, even in a simple 7-state MDP.
@@ -15,29 +15,7 @@ The project includes:
 
 ---
 
-## **📂 Project Structure**
-```
-counter-examples/
-├── book_images/               # Reference figures from Sutton & Barto (Chapter 11)
-│   ├── Figure_11_1.PNG        # Baird’s 7-state star diagram
-│   ├── Figure_11_2.PNG        # Divergence of off-policy TD(0)
-│   ├── Figure_11_5.PNG        # TDC / GTD(0) behavior
-│   └── Figure_11_6.PNG        # Emphatic TD behavior
-├── generated_images/          # Plots produced from simulation
-│   └── figure_11_2.png        # Reproduced RMSVE divergence curve
-├── notebooks/                 # Experiment notebooks for different methods
-│   ├── bairds_counterexample.ipynb   # Semi-gradient TD divergence experiment
-│   ├── emphatic_baird.ipynb          # Expected Emphatic TD implementation
-│   └── tdc_baird.ipynb               # TDC / GTD(0) experiments
-├── src/
-│   └── counter_example.py     # Core implementation of Baird’s counterexample
-└── README.md                  # Project documentation
-
-```
-
----
-
-## ✅ Key Features
+## Key Features
 - Implements the **canonical 7-state counterexample**
 - Shows divergence of **semi-gradient off-policy TD(0)**
 - Provides **stable semi-gradient DP** as comparison
@@ -47,7 +25,7 @@ counter-examples/
 
 ---
 
-## 🧩 Baird’s 7-State Counterexample
+## Baird’s 7-State Counterexample
 
 This minimal MDP reveals a fundamental failure of off-policy TD with linear approximation.
 
@@ -68,15 +46,15 @@ This mismatch (off-policy sampling + bootstrapping + function approximation) cau
 
 ---
 
-## 🧮 Error Metrics
+## Error Metrics
 
-### **1. RMSVE — Root Mean Square Value Error**
+### 1. RMSVE — Root Mean Square Value Error
 
 $$
 \text{RMSVE} = \sqrt{\sum_s \mu(s) (w^\top x(s))^2}
 $$
 
-### **2. RMSPBE — Root Mean Square Projected Bellman Error**
+### 2. RMSPBE — Root Mean Square Projected Bellman Error
 
 $$
 \Pi = F (F^\top D F)^+ F^\top D
@@ -84,7 +62,7 @@ $$
 
 ---
 
-## 🔄 Semi-gradient TD(0) — Divergence
+## Semi-gradient TD(0) — Divergence
 
 Implements Sutton’s **Equation (11.2)**:
 
@@ -98,7 +76,7 @@ $$
 
 ---
 
-## 🔁 Semi-Gradient DP — Stable Baseline
+## Semi-Gradient DP — Stable Baseline
 
 Implements **Equation (11.9)**:
 
@@ -108,7 +86,7 @@ Implements **Equation (11.9)**:
 
 ---
 
-## 🔄 Gradient-TD (TDC / GTD(0))
+## Gradient-TD (TDC / GTD(0))
 
 The TDC update follows the sampling equations from Chapter 11:
 
@@ -120,7 +98,7 @@ TDC **converges** on Baird’s counterexample.
 
 ---
 
-## 🔄 Expected TDC
+## Expected TDC
 
 Expected TDC computes the **expected update**:
 
@@ -132,7 +110,7 @@ Produces smooth and stable convergence.
 
 ---
 
-## 🔄 Expected Emphatic TD (ETD)
+## Expected Emphatic TD (ETD)
 
 Expected ETD implements emphatic weighting:
 
@@ -142,36 +120,36 @@ Expected ETD implements emphatic weighting:
 
 ---
 
-## 📖 Book Reference Visualizations
+## Book Reference Visualizations
 
-### **Figure 11_1 — Baird’s Star Diagram**
+### Figure 11_1 — Baird’s Star Diagram
 <img src="book_images/Figure_11_1.PNG" width="600"/>
 
-### **Figure 11_2 — Off-policy TD Divergence (Book)**
+### Figure 11_2 — Off-policy TD Divergence (Book)
 <img src="book_images/Figure_11_2.PNG" width="600"/>
 
-### **Figure 11_5 — TDC Behavior (Book)**
+### Figure 11_5 — TDC Behavior (Book)
 <img src="book_images/Figure_11_5.PNG" width="600"/>
 
-### **Figure 11_6 — Emphatic TD Behavior (Book)**
+### Figure 11_6 — Emphatic TD Behavior (Book)
 <img src="book_images/Figure_11_6.PNG" width="600"/>
 
 ---
 
-## 🖼️ Generated Visualizations
+## Generated Visualizations
 
-### **Figure 11_2 — RMSVE Divergence (Reproduced)**
+### Figure 11_2 — RMSVE Divergence (Reproduced)
 <img src="generated_images/figure_11_2.png" width="600"/>
 
-### **Figure 11_5 — TDC Convergence (Reproduced)**
+### Figure 11_5 — TDC Convergence (Reproduced)
 <img src="generated_images/figure_11_5.png" width="600"/>
 
-### **Figure 11_6 — Expected ETD Convergence (Reproduced)**
+### Figure 11_6 — Expected ETD Convergence (Reproduced)
 <img src="generated_images/figure_11_6.png" width="600"/>
 
 ---
 
-## 🔍 Key Observations
+## Key Observations
 - Off-policy TD(0) **diverges**
 - Divergence arises from:
   - Function approximation
@@ -182,7 +160,7 @@ Expected ETD implements emphatic weighting:
 
 ---
 
-## 🏁 Conclusion
+## Conclusion
 
 This project reproduces **Baird’s Counterexample**, demonstrating the instability of **off-policy TD(0)** under linear function approximation.  
 It includes stable alternatives such as **TDC**, **Expected TDC**, and **Expected Emphatic TD**, matching the results presented in **Chapter 11** of Sutton & Barto.

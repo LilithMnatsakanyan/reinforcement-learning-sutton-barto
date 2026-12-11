@@ -1,46 +1,24 @@
-# **Reinforcement Learning: Blackjack**
+# Reinforcement Learning: Blackjack
 
 This project implements Monte Carlo methods for solving the **Blackjack** environment, based on **Chapter 5: Monte Carlo Methods** from the book **Reinforcement Learning: An Introduction** by **Richard S. Sutton & Andrew G. Barto**.
 
+---
+
+## Key Features
+- Implements **Monte Carlo On-Policy**, **Off-Policy**, and **Exploring Starts (ES)** methods for Blackjack  
+- Simulates games using **target**, **behavior**, and **greedy policies**  
+- Handles **usable ace** logic and player/dealer behavior accurately  
+- Clean separation between environment logic and notebook-based experimentation  
+- Helps develop strong intuition for **model-free reinforcement learning**
 
 ---
 
-## **📂 Project Structure**
-```
-blackjack/
-│── src/                        # Core implementation
-│   ├── black_jack.py           # All logic for Blackjack game and Monte Carlo methods
-│── notebooks/                  # Jupyter Notebooks for experimentation
-│   ├── black_jack.ipynb
-│── book_images/                # Reference images from the book
-│   ├── blackjack-card-values.png
-│   ├── Figure_5_1.PNG
-│   ├── Figure_5_2.PNG
-│   ├── Figure_5_3.PNG
-│── generated_images/           # Plots generated from simulations
-│   ├── figure_5_1.png
-│   ├── figure_5_2.png
-│   ├── figure_5_3.png
-│── README.md                   # Project documentation
-```
+## Results and Visualizations
 
----
-
-## 📌 Key Features
-✅ Implements **Monte Carlo On-Policy**, **Off-Policy**, and **Exploring Starts (ES)** methods for Blackjack  
-✅ Simulates games using **target**, **behavior**, and **greedy policies**  
-✅ Handles **usable ace** logic and player/dealer behavior accurately  
-✅ Clean separation between environment logic and notebook-based experimentation  
-✅ Helps develop strong intuition for **model-free reinforcement learning**
-
----
-
-## 📊 Results and Visualizations
-
-### 1️⃣ **Figures from Sutton's Book**
+### 1. **Figures from Sutton's Book**
 These figures illustrate the state-value estimates for the Blackjack problem.
 
-📈 **Visualization:**
+ **Visualization:**
 
 <img src="book_images/Figure_5_1.PNG" alt="Sutton Fig 5.1" width="400"/>
 <img src="book_images/Figure_5_2.PNG" alt="Sutton Fig 5.2" width="400"/>
@@ -50,10 +28,10 @@ _These are taken directly from the book and serve as ground truth references._
 
 ---
 
-### 2️⃣ **Generated Simulation Results**
+### 2. **Generated Simulation Results**
 These figures show the results of simulations for various Monte Carlo approaches:
 
-📈 **Visualization:**
+ **Visualization:**
 
 <img src="generated_images/figure_5_1.png" alt="MC On Policy" width="400"/>
 <img src="generated_images/figure_5_2.png" alt="MC Exploring Starts" width="400"/>
@@ -61,7 +39,7 @@ These figures show the results of simulations for various Monte Carlo approaches
 
 ---
 
-## 🔍 Interpretation of Results
+## Interpretation of Results
 
 Each visualization provides insight into the learned policy and value function under different Monte Carlo approaches:
 
@@ -78,7 +56,7 @@ These results verify that Monte Carlo methods can successfully estimate value fu
 
 ---
 
-## 📢 Conclusion
+## Conclusion
 
 This project explores **Monte Carlo methods** applied to the **Blackjack environment**:
 
