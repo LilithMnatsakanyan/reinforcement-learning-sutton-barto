@@ -7,7 +7,7 @@ The project includes:
 
 - **Baird’s 7-state star MDP**
 - **Semi-gradient off-policy TD(0)** (divergence)
-- **Semi-gradient Dynamic Programming (DP)** (stable baseline)
+- **Semi-gradient Dynamic Programming (DP)** (also diverges)
 - **Gradient-TD (TDC / GTD(0))**
 - **Expected TDC**
 - **Expected Emphatic TD (ETD)**
@@ -18,7 +18,7 @@ The project includes:
 ## Key Features
 - Implements the **canonical 7-state counterexample**
 - Shows divergence of **semi-gradient off-policy TD(0)**
-- Provides **stable semi-gradient DP** as comparison
+- Shows that **semi-gradient DP** diverges too, even with expected updates over all states
 - Implements **TDC (GTD(0))**, **Expected TDC**, and **Expected Emphatic TD**
 - Computes **RMSVE** and **RMSPBE**
 - Reproduces the qualitative behavior in **Figures 11.1–11.6**
@@ -76,13 +76,13 @@ $$
 
 ---
 
-## Semi-Gradient DP — Stable Baseline
+## Semi-Gradient DP — Divergence Without Sampling
 
 Implements **Equation (11.9)**:
 
 - Expected update over all states
-- No bootstrapping instability
-- Produces stable weight evolution
+- No sampling noise: every sweep updates all states with the expected target
+- The weights still grow without bound, so the divergence comes from bootstrapping with linear function approximation under the off-policy state distribution, not from sampling
 
 ---
 
@@ -150,7 +150,7 @@ Expected ETD implements emphatic weighting:
 ---
 
 ## Key Observations
-- Off-policy TD(0) **diverges**
+- Off-policy TD(0) and semi-gradient DP both **diverge**
 - Divergence arises from:
   - Function approximation
   - Bootstrapping
