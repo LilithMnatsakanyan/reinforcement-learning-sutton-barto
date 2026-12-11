@@ -45,7 +45,7 @@ The generated figures reproduce the qualitative results in the book. A few examp
 - **Cliff walking (Fig 6.3):** Expected Sarsa earns the most reward per episode at every step size; Sarsa's long-run performance collapses as the step size approaches 1.
 - **Maximization bias (Fig 6.5):** Q-learning picks the wrong (left) action from state A up to about 95% of the time early on; Double Q-learning drops close to the optimal 5% within about 100 episodes.
 - **Dyna-Q (Fig 8.2):** with 5 or 50 planning steps per real step the agent reaches the shortest path in a few episodes; without planning it takes about 25.
-- **Baird's counterexample (Figs 11.2, 11.6):** semi-gradient off-policy TD and semi-gradient DP both diverge, while expected emphatic TD converges.
+- **Baird's counterexample (Figs 11.2, 11.5, 11.6):** semi-gradient off-policy TD and semi-gradient DP both diverge, while TDC, expected TDC and expected emphatic TD converge.
 
 ## Running it
 ```bash
