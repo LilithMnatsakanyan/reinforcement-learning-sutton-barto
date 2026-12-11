@@ -63,7 +63,7 @@ Then open the notebook in `notebooks/`. Figures are saved to `generated_images/`
 To play tic-tac-toe against the trained agent, see [tic-tac-toe/README.md](tic-tac-toe/README.md).
 
 ## Credits
-The assignments came as course templates with function stubs and comments, which I completed. The structure of the code and the figures follows Shangtong Zhang's reference implementation, [ShangtongZhang/reinforcement-learning-an-introduction](https://github.com/ShangtongZhang/reinforcement-learning-an-introduction), and parts of the code match it closely. The browser version of tic-tac-toe is my own addition; it is also published on its own as a separate repository.
+The assignments came as course templates with function stubs and comments, which I completed. The structure of the code and the figures follows Shangtong Zhang's reference implementation, [ShangtongZhang/reinforcement-learning-an-introduction](https://github.com/ShangtongZhang/reinforcement-learning-an-introduction), and parts of the code match it closely. The browser version of tic-tac-toe is my own addition; it is also published on its own, with an evaluation and a screenshot, as [tic-tac-toe-rl](https://github.com/LilithMnatsakanyan/tic-tac-toe-rl).
 
 Reference: Sutton, R. S., Barto, A. G. *Reinforcement Learning: An Introduction*, 2nd edition. MIT Press, 2018. [Free online version](http://incompleteideas.net/book/the-book-2nd.html).
 

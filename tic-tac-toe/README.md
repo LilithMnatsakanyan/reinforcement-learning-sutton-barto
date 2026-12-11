@@ -1,5 +1,7 @@
 # Reinforcement Learning: Tic Tac Toe
 
+A standalone version with an evaluation against a random player is at [tic-tac-toe-rl](https://github.com/LilithMnatsakanyan/tic-tac-toe-rl).
+
 This project applies **Reinforcement Learning (RL)** to train an agent that plays **Tic Tac Toe** by learning from experience. It features both a **Python-based RL implementation** and a **web-based environment** (HTML, CSS, JavaScript) for interaction.  
 
 ---
